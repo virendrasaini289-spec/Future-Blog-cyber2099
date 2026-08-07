@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --color-void: #05070d;
+  --color-panel: #0a0f1c;
+  --color-panel-2: #0f1a2b;
+  --color-cyan: #00f7ff;
+  --color-pink: #ff00c8;
+  --color-ink: #e8f7fb;
+  --color-muted: #8fa2bd;
+  --color-line: rgba(0, 247, 255, 0.25);
+  --font-display: "Orbitron", "Segoe UI", sans-serif;
+  --font-body: "Rajdhani", "Segoe UI", sans-serif;
+}
+
+@theme inline {
+  --color-void: var(--color-void);
+  --color-panel: var(--color-panel);
+  --color-panel-2: var(--color-panel-2);
+  --color-cyan: var(--color-cyan);
+  --color-pink: var(--color-pink);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  background-image:
+    linear-gradient(rgba(0, 247, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 247, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.tech-line {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), var(--color-pink), transparent);
+  background-size: 200% 100%;
+  animation: moveLine 4s linear infinite;
+}
+
+@keyframes moveLine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.glow-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, var(--color-cyan), transparent 40%, var(--color-pink) 80%, transparent);
+  background-size: 300% 300%;
+  animation: borderMove 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.panel {
+  background: radial-gradient(circle at top, var(--color-panel-2), var(--color-panel) 70%);
+  border: 1px solid rgba(0, 247, 255, 0.18);
+  box-shadow: 0 0 30px rgba(0, 247, 255, 0.08);
+}
+
+.neon-cyan {
+  color: var(--color-cyan);
+  text-shadow: 0 0 12px rgba(0, 247, 255, 0.6);
+}
+
+.neon-pink {
+  color: var(--color-pink);
+  text-shadow: 0 0 12px rgba(255, 0, 200, 0.6);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-neon {
+  position: relative;
+  padding: 12px 32px;
+  background: transparent;
+  color: var(--color-cyan);
+  border: 1px solid rgba(0, 247, 255, 0.5);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-neon:hover {
+  color: #000;
+  background: var(--color-cyan);
+  box-shadow: 0 0 20px var(--color-cyan), 0 0 40px rgba(255, 0, 200, 0.4);
+}
+
+.btn-neon:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.card-lift {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 40px rgba(0, 247, 255, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-cyan), var(--color-pink));
+  border-radius: 10px;
+}
